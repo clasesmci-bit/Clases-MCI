@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+     SEO — ESTO ES LO QUE HACE QUE TE ENCUENTREN EN GOOGLE.
+     Cambia el título y la descripción por los tuyos.
+     ============================================================ -->
+<title>Aula Nodo — Preparación PAES y reforzamiento en ciencias</title>
+<meta name="description" content="Clases y preparación PAES en ciencias: física, química y biología. Paquetes flexibles, horarios a tu medida y precios claros.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- Sistema de color y tipografía ---------- */
+  :root{
+    --ink:#102e30;        /* verde-tinta profundo (fondo base)  */
+    --ink-2:#0a2223;
+    --paper:#f4efe3;      /* crema cálido (texto sobre tinta)   */
+    --gold:#e8b94a;       /* acento cálido                       */
+    --rose:#e6567c;       /* acento vivo                         */
+    --mist:#c9d6cf;       /* texto suave                         */
+    --line:rgba(244,239,227,.14);
+    --card:#143638;
+    --radius:18px;
+    --display:'Bricolage Grotesque', system-ui, sans-serif;
+    --body:'Inter', system-ui, sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    background:var(--ink);
+    color:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:var(--display); line-height:1.05; font-weight:800;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{width:min(1080px, 90vw); margin-inline:auto;}
+  .eyebrow{
+    font-family:var(--body); font-weight:600; font-size:.78rem;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+    display:inline-block; margin-bottom:1rem;
+  }
+
+  /* ---------- Barra superior ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(16,46,48,.78);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:1rem 0;}
+  .brand{font-family:var(--display); font-weight:800; font-size:1.25rem; letter-spacing:-.01em;}
+  .brand span{color:var(--gold);}
+  .nav-links{display:flex; gap:1.8rem; font-size:.95rem;}
+  .nav-links a{color:var(--mist); transition:color .2s;}
+  .nav-links a:hover{color:var(--paper);}
+  .btn{
+    display:inline-block; font-weight:600; font-size:.95rem;
+    padding:.7rem 1.4rem; border-radius:999px;
+    background:var(--gold); color:var(--ink-2);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(232,185,74,.28);}
+  .btn-ghost{background:transparent; color:var(--paper); border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--gold); box-shadow:none;}
+  @media(max-width:720px){ .nav-links{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:6rem 0 5rem; position:relative;}
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5rem);
+    letter-spacing:-.02em; max-width:16ch;
+  }
+  .hero h1 em{font-style:normal; color:var(--rose);}
+  .hero p{
+    color:var(--mist); font-size:clamp(1.05rem,2.5vw,1.35rem);
+    max-width:52ch; margin:1.6rem 0 2.4rem;
+  }
+  .hero-cta{display:flex; gap:1rem; flex-wrap:wrap;}
+  .hero-stats{
+    display:flex; gap:2.5rem; margin-top:4rem; flex-wrap:wrap;
+    padding-top:2rem; border-top:1px solid var(--line);
+  }
+  .stat b{font-family:var(--display); font-size:2rem; display:block; color:var(--gold);}
+  .stat span{color:var(--mist); font-size:.9rem;}
+  /* círculo decorativo animado */
+  .orb{
+    position:absolute; top:-80px; right:-120px; width:420px; height:420px;
+    background:radial-gradient(circle at 30% 30%, rgba(230,86,124,.5), transparent 62%);
+    filter:blur(20px); z-index:-1; animation:float 9s ease-in-out infinite;
+  }
+  @keyframes float{50%{transform:translateY(28px) scale(1.05);}}
+
+  /* ---------- Secciones ---------- */
+  section{padding:5.5rem 0;}
+  .section-head{max-width:60ch; margin-bottom:3rem;}
+  .section-head h2{font-size:clamp(1.9rem,4.5vw,3rem); letter-spacing:-.01em;}
+  .section-head p{color:var(--mist); margin-top:1rem; font-size:1.1rem;}
+
+  /* ---------- Paquetes / precios ---------- */
+  .plans{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.4rem;}
+  .plan{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:2rem 1.8rem;
+    display:flex; flex-direction:column; transition:transform .25s, border-color .25s;
+  }
+  .plan:hover{transform:translateY(-6px); border-color:var(--gold);}
+  .plan.featured{border-color:var(--gold); position:relative;}
+  .plan.featured::before{
+    content:"Más elegido"; position:absolute; top:-13px; left:1.8rem;
+    background:var(--gold); color:var(--ink-2); font-size:.72rem; font-weight:600;
+    padding:.3rem .8rem; border-radius:999px; letter-spacing:.04em;
+  }
+  .plan h3{font-size:1.35rem; margin-bottom:.4rem;}
+  .plan .price{font-family:var(--display); font-size:2.4rem; font-weight:800; margin:.6rem 0;}
+  .plan .price small{font-size:.9rem; font-weight:400; color:var(--mist);}
+  .plan ul{list-style:none; margin:1.2rem 0 1.8rem; display:grid; gap:.7rem;}
+  .plan li{padding-left:1.6rem; position:relative; color:var(--mist); font-size:.96rem;}
+  .plan li::before{content:"✓"; position:absolute; left:0; color:var(--gold); font-weight:700;}
+  .plan .btn{margin-top:auto; text-align:center;}
+
+  /* ---------- Horarios ---------- */
+  .schedule{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem;}
+  .slot{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:1.3rem; transition:background .25s;
+  }
+  .slot:hover{background:#17403f;}
+  .slot .day{color:var(--gold); font-weight:600; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase;}
+  .slot .time{font-family:var(--display); font-size:1.25rem; margin-top:.4rem;}
+  .slot .subj{color:var(--mist); font-size:.9rem; margin-top:.2rem;}
+
+  /* ---------- CTA final ---------- */
+  .cta-final{text-align:center; background:linear-gradient(135deg,#143638,#0a2223); border-radius:26px; padding:4rem 2rem; border:1px solid var(--line);}
+  .cta-final h2{font-size:clamp(2rem,5vw,3.2rem); max-width:18ch; margin-inline:auto;}
+  .cta-final p{color:var(--mist); margin:1.2rem auto 2rem; max-width:46ch;}
+
+  footer{padding:3rem 0; border-top:1px solid var(--line); color:var(--mist); font-size:.9rem; text-align:center;}
+
+  /* ---------- Animación de aparición al hacer scroll ---------- */
+  .reveal{opacity:0; transform:translateY(34px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.show{opacity:1; transform:none;}
+  .reveal.d1{transition-delay:.08s;}
+  .reveal.d2{transition-delay:.16s;}
+  .reveal.d3{transition-delay:.24s;}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .orb{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- =================== BARRA SUPERIOR =================== -->
+<header>
+  <div class="wrap nav">
+    <div class="brand">Aula <span>Nodo</span></div>
+    <nav class="nav-links">
+      <a href="#paquetes">Paquetes</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#contacto" class="btn">Agenda tu clase</a>
+  </div>
+</header>
+
+<!-- =================== HERO =================== -->
+<section class="hero">
+  <div class="orb"></div>
+  <div class="wrap">
+    <span class="eyebrow reveal">Preparación PAES · Ciencias</span>
+    <h1 class="reveal d1">Entiende la ciencia, <em>no la memorices.</em></h1>
+    <p class="reveal d2">Clases enfocadas en física, química y biología para llegar a la PAES con seguridad. Grupos pequeños, avance a tu ritmo y precios claros.</p>
+    <div class="hero-cta reveal d3">
+      <a href="#paquetes" class="btn">Ver paquetes</a>
+      <a href="#horarios" class="btn btn-ghost">Revisar horarios</a>
+    </div>
+    <div class="hero-stats reveal d3">
+      <div class="stat"><b>+120</b><span>estudiantes acompañados</span></div>
+      <div class="stat"><b>3</b><span>áreas: Física · Química · Biología</span></div>
+      <div class="stat"><b>6:1</b><span>alumnos por tutor</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PAQUETES / PRECIOS =================== -->
+<section id="paquetes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Elige tu plan</span>
+      <h2>Paquetes que se ajustan a cada estudiante</h2>
+      <p>Sin letra chica. Cada plan incluye material de estudio y seguimiento personalizado.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Esencial</h3>
+        <div class="price">$25.000<small> / mes</small></div>
+        <ul>
+          <li>1 clase semanal (90 min)</li>
+          <li>Un área a elección</li>
+          <li>Guías de ejercicios</li>
+          <li>Grupo reducido</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost">Empezar</a>
+      </div>
+      <div class="plan featured reveal d1">
+        <h3>Integral</h3>
+        <div class="price">$45.000<small> / mes</small></div>
+        <ul>
+          <li>2 clases semanales</li>
+          <li>Dos áreas combinadas</li>
+          <li>Ensayos PAES mensuales</li>
+          <li>Retroalimentación 1 a 1</li>
+        </ul>
+        <a href="#contacto" class="btn">Empezar</a>
+      </div>
+      <div class="plan reveal d2">
+        <h3>Intensivo</h3>
+        <div class="price">$70.000<small> / mes</small></div>
+        <ul>
+          <li>3 clases semanales</li>
+          <li>Las tres áreas</li>
+          <li>Plan de estudio personalizado</li>
+          <li>Simulacros cronometrados</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost">Empezar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== HORARIOS =================== -->
+<section id="horarios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Disponibilidad</span>
+      <h2>Horarios pensados para tu semana</h2>
+      <p>Bloques de tarde y fines de semana. Elige el que te acomode al inscribirte.</p>
+    </div>
+    <div class="schedule">
+      <div class="slot reveal">      <div class="day">Lunes</div>   <div class="time">17:00</div><div class="subj">Física</div></div>
+      <div class="slot reveal d1">    <div class="day">Miércoles</div><div class="time">18:30</div><div class="subj">Química</div></div>
+      <div class="slot reveal d2">    <div class="day">Jueves</div>   <div class="time">17:00</div><div class="subj">Biología</div></div>
+      <div class="slot reveal d3">    <div class="day">Sábado</div>   <div class="time">10:00</div><div class="subj">Ensayo PAES</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CTA FINAL =================== -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="cta-final reveal">
+      <h2>¿List@ para preparar tu PAES con método?</h2>
+      <p>Escríbenos y agendamos una clase de prueba sin costo para conocer tu nivel.</p>
+      <a href="mailto:contacto@tudominio.cl" class="btn">Escríbenos</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Aula Nodo · Preparación PAES en ciencias</div>
+</footer>
+
+<!-- =================== EFECTO DE APARICIÓN AL HACER SCROLL =================== -->
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
